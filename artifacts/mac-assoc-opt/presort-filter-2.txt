@@ -1,0 +1,14 @@
+mode=filter
+first_chars=6070 resid=69.62
+mismatches=0
+best_香港 seed=港 head=港元,港口,港股,港幣,港基國際銀行有限公司 next=警,電,教,中,永
+phrases seed=香 n=9 median_ms=1.531 min=1.523 max=1.604
+phrases seed=一 n=9 median_ms=2.538 min=2.525 max=2.545
+phrases seed=不 n=9 median_ms=2.536 min=2.517 max=2.573
+phrases seed=香港 n=9 median_ms=0.976 min=0.972 max=0.983
+phrases seed=中國 n=9 median_ms=1.461 min=1.446 max=1.476
+best seed=香港 n=9 median_ms=3.087 min=3.083 max=3.114
+best seed=中國人 n=9 median_ms=2.346 min=2.327 max=2.373
+best seed=不 n=9 median_ms=2.489 min=2.466 max=2.508
+bundle6 n=9 median_ms=10.874 min=10.859 max=10.923
+dresid_after_20x9=0.02
