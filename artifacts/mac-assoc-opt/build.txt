@@ -1,0 +1,74 @@
+==> Cleaning /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app
+==> Compiling Swift sources
+/Users/andrewlam/Projects/ckcsys-mac/Sources/StatusConsole.swift:593:13: warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 591 |         var currentX = keysStartX
+ 592 |         let row1Y = keysStartY + (innerRect.height - keyHeight * 3 - keySpacing * 2) / 2 + keyHeight * 2 + keySpacing * 2
+ 593 |         for i in 0..<4 {
+     |             `- warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 594 |             let keyPath = NSBezierPath(roundedRect: NSRect(x: currentX, y: row1Y, width: smallKeyWidth, height: keyHeight), xRadius: 0.4, yRadius: 0.4)
+ 595 |             keyPath.fill()
+
+/Users/andrewlam/Projects/ckcsys-mac/Sources/StatusConsole.swift:605:13: warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 603 |         currentX = keysStartX
+ 604 |         let row2Y = keysStartY + (innerRect.height - keyHeight * 3 - keySpacing * 2) / 2 + keyHeight + keySpacing
+ 605 |         for i in 0..<5 {
+     |             `- warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 606 |             let keyPath = NSBezierPath(roundedRect: NSRect(x: currentX, y: row2Y, width: mediumKeyWidth, height: keyHeight), xRadius: 0.4, yRadius: 0.4)
+ 607 |             keyPath.fill()
+
+/Users/andrewlam/Projects/ckcsys-mac/Sources/StatusConsole.swift:614:13: warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 612 |         currentX = keysStartX
+ 613 |         let row3Y = keysStartY + (innerRect.height - keyHeight * 3 - keySpacing * 2) / 2
+ 614 |         for i in 0..<2 {
+     |             `- warning: immutable value 'i' was never used; consider replacing with '_' or removing it [#NoUsage]
+ 615 |             let keyPath = NSBezierPath(roundedRect: NSRect(x: currentX, y: row3Y, width: smallKeyWidth, height: keyHeight), xRadius: 0.4, yRadius: 0.4)
+ 616 |             keyPath.fill()
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+==> Copying resources
+==> Bundled tables: 3 tsv file(s)
+-rw-r--r--@ 1 andrewlam  staff  12139064 Dec  5 21:17 /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/tables/cht_cimb_VISTA.tsv
+-rw-r--r--@ 1 andrewlam  staff       207 Dec  5 21:17 /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/tables/cht_punctuation.tsv
+-rw-r--r--@ 1 andrewlam  staff    692450 Dec  5 21:17 /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/tables/cht_zimb_VISTA.tsv
+==> AppIcon.icns bundled
+==> menuIcon.tiff bundled
+==> Code signing
+==> Signing /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app
+    Bundle ID: com.andrewlam.inputmethod.ckc
+    Mode: DEVELOPMENT (ad-hoc)
+==> Ad-hoc signing
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app: replacing existing signature
+==> Ad-hoc signing complete
+Executable=/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/MacOS/Ckcsys
+Identifier=com.andrewlam.inputmethod.ckc
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=1366 flags=0x2(adhoc) hashes=36+3 location=embedded
+Signature=adhoc
+✓ Signing successful: /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app
+==> Verifying bundle
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Info.plist: OK
+Ckcsys
+AppIcon
+-rw-r--r--@ 1 andrewlam  staff  1374350 Dec  5 21:17 /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/AppIcon.icns
+-rw-r--r--@ 1 andrewlam  staff     7494 Dec  5 21:17 /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/menuIcon.tiff
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/Base.lproj:
+InfoPlist.strings
+
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/en.lproj:
+InfoPlist.strings
+
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/zh-Hans.lproj:
+InfoPlist.strings
+
+/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/Resources/zh-Hant.lproj:
+InfoPlist.strings
+Executable=/Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app/Contents/MacOS/Ckcsys
+Identifier=com.andrewlam.inputmethod.ckc
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=1366 flags=0x2(adhoc) hashes=36+3 location=embedded
+Signature=adhoc
+Info.plist entries=21
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=17
+Internal requirements count=0 size=12
+BUILD OK: /Users/andrewlam/Projects/ckcsys-mac/build/Ckcsys.app

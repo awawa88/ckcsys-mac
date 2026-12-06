@@ -24,7 +24,7 @@ final class DictionaryStore {
     /// multi-char seeds (e.g. 香港/中國) keep mid-pd hits like 香港人/中國人; densest first-char ~5k
     /// after long high-pd names fill the display cap.
     private let associationIndexCap = 6000
-    /// firstChar → phrases starting with that char (pd-desc, capped). Built at load.
+    /// firstChar → phrases starting with that char (length-asc, pd/user-stable, capped). Built at load.
     private var phrasesByFirstChar: [String: [String]] = [:]
     /// Accumulator during table load: firstChar → [(pd, phrase)].
     private var associationAcc: [String: [(Int, String)]] = [:]
@@ -192,6 +192,8 @@ final class DictionaryStore {
     }
 
     /// Build first-character → common phrases (聯想). User phrases first (highest pd), then pd desc.
+    /// Each pool is stored length-ascending (pd/user order stable within a length) so
+    /// `phrasesStarting` can prefix-take / early-exit without re-sorting on every 聯想.
     private func rebuildAssociationIndex() {
         var merged = associationAcc
         for (_, words) in userExact {
@@ -210,31 +212,43 @@ final class DictionaryStore {
                     if out.count >= associationIndexCap { break }
                 }
             }
-            if !out.isEmpty { phrasesByFirstChar[key] = out }
+            if !out.isEmpty {
+                phrasesByFirstChar[key] = lengthStableSort(out)
+            }
         }
         associationAcc.removeAll(keepingCapacity: true)
         NSLog("[CKC] Association index first-chars=%d indexCap=%d showCap=%d", phrasesByFirstChar.count, associationIndexCap, associationCap)
     }
 
+    /// Shorter phrases first; stable within the same length (preserves pd / user priority).
+    private func lengthStableSort(_ words: [String]) -> [String] {
+        words.enumerated().sorted { a, b in
+            if a.element.count != b.element.count { return a.element.count < b.element.count }
+            return a.offset < b.offset
+        }.map(\.element)
+    }
+
     /// Lexicon phrases that start with `prefix` (1+ chars). Continuations only (`word.count > prefix.count`).
-    /// Multi-char uses the first-char index then filters — same Windows lexicon, no invented linguistics.
+    /// Pools are length-presorted at index build; single-char is a prefix take, multi-char scans
+    /// with early exit so 聯想 does not re-sort thousands of strings per keystroke.
     func phrasesStarting(with prefix: String, limit: Int? = nil) -> [String] {
         guard !prefix.isEmpty, let ch = prefix.first else { return [] }
         let all = phrasesByFirstChar[String(ch)] ?? []
         let lim = limit ?? associationCap
-        var filtered: [String]
         if prefix.count == 1 {
-            filtered = all.filter { $0.count > 1 }
-        } else {
-            filtered = all.filter { $0.hasPrefix(prefix) && $0.count > prefix.count }
+            // Index only stores count >= 2; already length-ascending.
+            if lim >= all.count { return all }
+            return Array(all.prefix(lim))
         }
-        // Shorter continuations first (build toward a phrase); stable within same length (pd order).
-        filtered = filtered.enumerated().sorted { a, b in
-            if a.element.count != b.element.count { return a.element.count < b.element.count }
-            return a.offset < b.offset
-        }.map(\.element)
-        if lim >= filtered.count { return filtered }
-        return Array(filtered.prefix(lim))
+        var out: [String] = []
+        out.reserveCapacity(min(lim, 64))
+        for w in all {
+            if w.hasPrefix(prefix) && w.count > prefix.count {
+                out.append(w)
+                if out.count >= lim { break }
+            }
+        }
+        return out
     }
 
     /// Single-character next steps after `seed` from lexicon continuations
@@ -543,13 +557,17 @@ final class DictionaryStore {
         }
         addUser(code, phrase)
         if let err = persistUserPhrases() { return err }
-        // Association: put new user phrase at front for its first 字
+        // Association: keep length-ascending pool; user phrase leads its length group.
         if phrase.count >= 2, let ch = phrase.first {
             let key = String(ch)
             var list = phrasesByFirstChar[key] ?? []
             if let idx = list.firstIndex(of: phrase) { list.remove(at: idx) }
-            list.insert(phrase, at: 0)
-            if list.count > associationIndexCap { list = Array(list.prefix(associationIndexCap)) }
+            let insertAt = list.firstIndex { $0.count >= phrase.count } ?? list.count
+            list.insert(phrase, at: insertAt)
+            if list.count > associationIndexCap {
+                // Cap must drop longest/lowest-priority tail while staying length-sorted.
+                list = Array(list.prefix(associationIndexCap))
+            }
             phrasesByFirstChar[key] = list
         }
         // Cheap incremental prefix index update for this code

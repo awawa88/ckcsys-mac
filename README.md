@@ -23,19 +23,19 @@ Public home: https://github.com/awawa88/ckcsys-mac
 Prebuilt installer (GitHub Releases):
 
 - **Latest release:** https://github.com/awawa88/ckcsys-mac/releases/latest
-- **v0.2.78 pkg:** https://github.com/awawa88/ckcsys-mac/releases/download/v0.2.78/Ckcsys-Installer.pkg
+- **v0.2.79 pkg:** https://github.com/awawa88/ckcsys-mac/releases/download/v0.2.79/Ckcsys-Installer.pkg
 
-Double-click the `.pkg` to install into `~/Library/Input Methods/Ckcsys.app`, then add **Ckcsys** under System Settings → Keyboard → Input Sources. The app is ad-hoc signed; the installer package is unsigned and not notarized. macOS may require explicit approval in System Settings → Privacy & Security.
+Double-click the `.pkg` to install into `~/Library/Input Methods/Ckcsys.app`, then add **Ckcsys** under System Settings → Keyboard → Input Sources. The app and installer are Developer ID signed and notarized when built for release; Gatekeeper should accept the package after staple.
 
-### What's New in v0.2.78
+### What's New in v0.2.79
 
-- **Cantonese Phrases**: Added 13 custom phrases (333429 心機, 406140 好唔好, 47811 超正, 581704 整髮, 616002 唔係, 616404 唔好, 616607 唔見, 61686 唔會, 616868 唔知, 618638 唔知道, 647000 咁多, 680680 睇睇, 866838 知唔知道) plus earlier 616052 唔使 and other common expressions
-- **Mouse-Driven Close**: Upper-left red glass button with hover-only × to dismiss candidate window
-- **Compact Console Icons**: Mode/anchor/appearance buttons now show icons instead of text
-  - White icons in dark mode, dark icons in light mode (proper template tinting)
-  - Numpad/keyboard icon switches based on digit source mode
-- **Flaticon Assets**: Professional telephone keypad, anchor, and contrast icons
-- **Retina Support**: Glass effects and icons render crisply at all display scales
+- **Faster 聯想**: Association pools are length-presorted at rebuild; lookups prefix-take / early-exit instead of re-sorting on every call (same candidate order).
+- **Custom phrases** (first under each code): 1416 聽日, 361068 湯煲, 478958 超快, 6446 甲由; restored 232232 台山市, 460461 加埋 (before 加場), 469051 架生 (before 相生), 469590 架撐.
+
+### Since v0.2.78
+
+- **Cantonese phrases:** 13 additions (心機 / 好唔好 / 超正 / 整髮 / 唔係 / 唔好 / 唔見 / 唔會 / 唔知 / 唔知道 / 咁多 / 睇睇 / 知唔知道) plus earlier 唔使 and other common expressions.
+- Candidate close button, compact StatusConsole icons, Flaticon assets, Retina glass.
 
 ## Build / install
 

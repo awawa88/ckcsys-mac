@@ -1,0 +1,14 @@
+mode=presort
+first_chars=6070 resid=73.84
+mismatches=0
+best_香港 seed=港 head=港元,港口,港股,港幣,港島 next=電,教,公,人,大
+phrases seed=香 n=9 median_ms=0.000 min=0.000 max=0.005
+phrases seed=一 n=9 median_ms=0.000 min=0.000 max=0.000
+phrases seed=不 n=9 median_ms=0.000 min=0.000 max=0.000
+phrases seed=香港 n=9 median_ms=0.018 min=0.018 max=0.018
+phrases seed=中國 n=9 median_ms=0.048 min=0.047 max=0.048
+best seed=香港 n=9 median_ms=0.897 min=0.894 max=0.902
+best seed=中國人 n=9 median_ms=0.494 min=0.489 max=0.520
+best seed=不 n=9 median_ms=0.002 min=0.002 max=0.002
+bundle6 n=9 median_ms=0.067 min=0.067 max=0.074
+dresid_after_20x9=0.00
