@@ -1,3 +1,13 @@
+## Local 0.2.79 (build 81) — 聯想 length-presort + custom phrases
+
+- DictionaryStore: stop re-sorting 聯想 pools on every lookup; store length-ascending at rebuild and prefix-take / early-exit (PR #12).
+- Custom phrases first under code (pd 50000): 1416 聽日, 361068 湯煲, 478958 超快, 6446 甲由; restore 232232 台山市, 460461 加埋 before 加場, 469051 架生 before 相生, 469590 架撐.
+- Prove: `python3 scripts/prove_cantonese_phrases.py`
+
+Versions: Mac **0.2.79** (81)
+
+---
+
 ## Local 0.2.78 (build 80) — shared lexicon: Andrew custom phrases
 
 Added 13 custom phrases (pd 50000, first under each code) to cht_cimb_VISTA.tsv:
